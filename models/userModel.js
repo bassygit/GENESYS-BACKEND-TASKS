@@ -1,0 +1,31 @@
+import mongoose from 'mongoose';
+
+const userschema = new mongoose.Schema({
+            name: {
+                        type: String,
+                        required: true
+            },
+            email: {
+                        type: String,
+                        required: true,
+                        unique: true
+            },
+            password: {
+                        type: String,
+                        required: true
+            },
+            address: {
+                        type: String,
+                        required: false
+            },
+            age: {
+                        type: Number,
+                        required: false
+            }
+},
+            {
+                        timestamps: true
+            }
+);
+
+export const User = mongoose.model('User', userschema);

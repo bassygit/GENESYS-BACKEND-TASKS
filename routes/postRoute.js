@@ -1,9 +1,9 @@
 import express from 'express';
-import { getAllposts, getPostById, createPost, updatePost, deletePost } from '../controllers/postController.js';
+import { createPost, getAllposts, getPostById, updatePost, deletePost } from '../controllers/postController.js';
 const postRoutes = express.Router();
+postRoutes.post('/create', createPost)
 postRoutes.get('/allPosts', getAllposts);
 postRoutes.get('/:id', getPostById);
-postRoutes.post('/create', createPost)
 postRoutes.patch('/update/:id', updatePost)
 postRoutes.delete('/delete/:id', deletePost)
 export default postRoutes;

@@ -3,10 +3,15 @@ import dotenv from "dotenv";
 import UserRoutes from './routes/userRoute.js';
 import authRoutes from './routes/authRoute.js';
 import postRoutes from './routes/postRoute.js';
+import ConnectDb from "./config/db.js";
 dotenv.config()
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+//importing the db after exporting in dbjs
+ConnectDb();
+
 
 //middleware
 app.use(express.json());
